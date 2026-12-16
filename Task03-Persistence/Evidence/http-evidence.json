@@ -1,0 +1,727 @@
+[
+  {
+    "test_id": "T01",
+    "case": "List seeded orders",
+    "request": {
+      "method": "GET",
+      "path": "/api/orders",
+      "body": null
+    },
+    "expected": "HTTP 200; 24 matching orders",
+    "response": {
+      "status": 200,
+      "body": [
+        {
+          "order_id": "ORDER-0001",
+          "customer_id": "CUSTOMER-001",
+          "total": 637.0,
+          "status": "pending",
+          "created_date": "2026-01-01"
+        },
+        {
+          "order_id": "ORDER-0002",
+          "customer_id": "CUSTOMER-002",
+          "total": 308.0,
+          "status": "closed",
+          "created_date": "2026-01-02"
+        },
+        {
+          "order_id": "ORDER-0003",
+          "customer_id": "CUSTOMER-003",
+          "total": 803.0,
+          "status": "pending",
+          "created_date": "2026-01-03"
+        },
+        {
+          "order_id": "ORDER-0004",
+          "customer_id": "CUSTOMER-004",
+          "total": 852.0,
+          "status": "closed",
+          "created_date": "2026-01-04"
+        },
+        {
+          "order_id": "ORDER-0005",
+          "customer_id": "CUSTOMER-005",
+          "total": 565.0,
+          "status": "pending",
+          "created_date": "2026-01-05"
+        },
+        {
+          "order_id": "ORDER-0006",
+          "customer_id": "CUSTOMER-006",
+          "total": 257.0,
+          "status": "closed",
+          "created_date": "2026-01-06"
+        },
+        {
+          "order_id": "ORDER-0007",
+          "customer_id": "CUSTOMER-007",
+          "total": 529.0,
+          "status": "closed",
+          "created_date": "2026-01-07"
+        },
+        {
+          "order_id": "ORDER-0008",
+          "customer_id": "CUSTOMER-008",
+          "total": 348.0,
+          "status": "pending",
+          "created_date": "2026-01-08"
+        },
+        {
+          "order_id": "ORDER-0009",
+          "customer_id": "CUSTOMER-001",
+          "total": 393.0,
+          "status": "open",
+          "created_date": "2026-01-09"
+        },
+        {
+          "order_id": "ORDER-0010",
+          "customer_id": "CUSTOMER-002",
+          "total": 277.0,
+          "status": "pending",
+          "created_date": "2026-01-10"
+        },
+        {
+          "order_id": "ORDER-0011",
+          "customer_id": "CUSTOMER-003",
+          "total": 773.0,
+          "status": "open",
+          "created_date": "2026-01-11"
+        },
+        {
+          "order_id": "ORDER-0012",
+          "customer_id": "CUSTOMER-004",
+          "total": 852.0,
+          "status": "pending",
+          "created_date": "2026-01-12"
+        },
+        {
+          "order_id": "ORDER-0013",
+          "customer_id": "CUSTOMER-005",
+          "total": 803.0,
+          "status": "pending",
+          "created_date": "2026-01-13"
+        },
+        {
+          "order_id": "ORDER-0014",
+          "customer_id": "CUSTOMER-006",
+          "total": 655.0,
+          "status": "open",
+          "created_date": "2026-01-14"
+        },
+        {
+          "order_id": "ORDER-0015",
+          "customer_id": "CUSTOMER-007",
+          "total": 992.0,
+          "status": "pending",
+          "created_date": "2026-01-15"
+        },
+        {
+          "order_id": "ORDER-0016",
+          "customer_id": "CUSTOMER-008",
+          "total": 313.0,
+          "status": "open",
+          "created_date": "2026-01-16"
+        },
+        {
+          "order_id": "ORDER-0017",
+          "customer_id": "CUSTOMER-001",
+          "total": 643.0,
+          "status": "pending",
+          "created_date": "2026-01-17"
+        },
+        {
+          "order_id": "ORDER-0018",
+          "customer_id": "CUSTOMER-002",
+          "total": 776.0,
+          "status": "open",
+          "created_date": "2026-01-18"
+        },
+        {
+          "order_id": "ORDER-0019",
+          "customer_id": "CUSTOMER-003",
+          "total": 710.0,
+          "status": "pending",
+          "created_date": "2026-01-19"
+        },
+        {
+          "order_id": "ORDER-0020",
+          "customer_id": "CUSTOMER-004",
+          "total": 339.0,
+          "status": "open",
+          "created_date": "2026-01-20"
+        },
+        {
+          "order_id": "ORDER-0021",
+          "customer_id": "CUSTOMER-005",
+          "total": 268.0,
+          "status": "pending",
+          "created_date": "2026-01-21"
+        },
+        {
+          "order_id": "ORDER-0022",
+          "customer_id": "CUSTOMER-006",
+          "total": 116.0,
+          "status": "open",
+          "created_date": "2026-01-22"
+        },
+        {
+          "order_id": "ORDER-0023",
+          "customer_id": "CUSTOMER-007",
+          "total": 561.0,
+          "status": "pending",
+          "created_date": "2026-01-23"
+        },
+        {
+          "order_id": "ORDER-0024",
+          "customer_id": "CUSTOMER-008",
+          "total": 566.0,
+          "status": "open",
+          "created_date": "2026-01-24"
+        }
+      ],
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T02",
+    "case": "Missing customer ID",
+    "request": {
+      "method": "POST",
+      "path": "/api/orders",
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "total": 125,
+        "status": "pending",
+        "created_date": "2026-01-25"
+      }
+    },
+    "expected": "HTTP 400; customer_id is required",
+    "response": {
+      "status": 400,
+      "body": {
+        "errors": [
+          "customer_id is required."
+        ]
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T03",
+    "case": "Negative total",
+    "request": {
+      "method": "POST",
+      "path": "/api/orders",
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": -1,
+        "status": "pending",
+        "created_date": "2026-01-25"
+      }
+    },
+    "expected": "HTTP 400; nonnegative total required",
+    "response": {
+      "status": 400,
+      "body": {
+        "errors": [
+          "total must be nonnegative and within decimal range."
+        ]
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T04",
+    "case": "Read existing order",
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/ORDER-0001",
+      "body": null
+    },
+    "expected": "HTTP 200; matching first order",
+    "response": {
+      "status": 200,
+      "body": {
+        "order_id": "ORDER-0001",
+        "customer_id": "CUSTOMER-001",
+        "total": 637.0,
+        "status": "pending",
+        "created_date": "2026-01-01"
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T05",
+    "case": "Unknown order",
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/MISSING",
+      "body": null
+    },
+    "expected": "HTTP 404; not found",
+    "response": {
+      "status": 404,
+      "body": {
+        "error": "Order not found.",
+        "order_id": "MISSING"
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T06",
+    "case": "Empty JSON body",
+    "request": {
+      "method": "POST",
+      "path": "/api/orders",
+      "body": ""
+    },
+    "expected": "HTTP 400; empty body rejected",
+    "response": {
+      "status": 400,
+      "body": {
+        "error": "Invalid or empty JSON; use a decimal total and ISO yyyy-MM-dd date."
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T07",
+    "case": "Unsupported status",
+    "request": {
+      "method": "POST",
+      "path": "/api/orders",
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": 125,
+        "status": "unknown",
+        "created_date": "2026-01-25"
+      }
+    },
+    "expected": "HTTP 400; invalid status",
+    "response": {
+      "status": 400,
+      "body": {
+        "errors": [
+          "status must be open, pending or closed."
+        ]
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T08",
+    "case": "Invalid date",
+    "request": {
+      "method": "POST",
+      "path": "/api/orders",
+      "body": "{\"order_id\": \"SYNTHETIC-T03-001\", \"customer_id\": \"SYNTHETIC-CUSTOMER\", \"total\": 125, \"status\": \"pending\", \"created_date\": \"2026-02-30\"}"
+    },
+    "expected": "HTTP 400; invalid calendar date",
+    "response": {
+      "status": 400,
+      "body": {
+        "error": "Invalid or empty JSON; use a decimal total and ISO yyyy-MM-dd date."
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T09",
+    "case": "Create synthetic order",
+    "request": {
+      "method": "POST",
+      "path": "/api/orders",
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": 125,
+        "status": "pending",
+        "created_date": "2026-01-25"
+      }
+    },
+    "expected": "HTTP 201; created and Location returned",
+    "response": {
+      "status": 201,
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": 125,
+        "status": "pending",
+        "created_date": "2026-01-25"
+      },
+      "location": "/api/orders/SYNTHETIC-T03-001"
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T10",
+    "case": "Duplicate ID",
+    "request": {
+      "method": "POST",
+      "path": "/api/orders",
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": 125,
+        "status": "pending",
+        "created_date": "2026-01-25"
+      }
+    },
+    "expected": "HTTP 409; duplicate rejected",
+    "response": {
+      "status": 409,
+      "body": {
+        "error": "order_id already exists."
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T12",
+    "case": "Read after restart",
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/SYNTHETIC-T03-001",
+      "body": null
+    },
+    "expected": "HTTP 200; created order survives restart",
+    "response": {
+      "status": 200,
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": 125.0,
+        "status": "pending",
+        "created_date": "2026-01-25"
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T13",
+    "case": "Update order",
+    "request": {
+      "method": "PUT",
+      "path": "/api/orders/SYNTHETIC-T03-001",
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": 150,
+        "status": "closed",
+        "created_date": "2026-01-25"
+      }
+    },
+    "expected": "HTTP 200; updated order",
+    "response": {
+      "status": 200,
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": 150,
+        "status": "closed",
+        "created_date": "2026-01-25"
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T14",
+    "case": "Route ID mismatch",
+    "request": {
+      "method": "PUT",
+      "path": "/api/orders/SYNTHETIC-T03-001",
+      "body": {
+        "order_id": "OTHER",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": 150,
+        "status": "closed",
+        "created_date": "2026-01-25"
+      }
+    },
+    "expected": "HTTP 400; mismatch rejected",
+    "response": {
+      "status": 400,
+      "body": {
+        "error": "Route id must match order_id."
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T15",
+    "case": "Update survives restart",
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/SYNTHETIC-T03-001",
+      "body": null
+    },
+    "expected": "HTTP 200; updated values survive restart",
+    "response": {
+      "status": 200,
+      "body": {
+        "order_id": "SYNTHETIC-T03-001",
+        "customer_id": "SYNTHETIC-CUSTOMER",
+        "total": 150.0,
+        "status": "closed",
+        "created_date": "2026-01-25"
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T16",
+    "case": "Delete synthetic order",
+    "request": {
+      "method": "DELETE",
+      "path": "/api/orders/SYNTHETIC-T03-001",
+      "body": null
+    },
+    "expected": "HTTP 204; empty response",
+    "response": {
+      "status": 204,
+      "body": null,
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T17",
+    "case": "Deletion survives restart",
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/SYNTHETIC-T03-001",
+      "body": null
+    },
+    "expected": "HTTP 404; deleted order not found",
+    "response": {
+      "status": 404,
+      "body": {
+        "error": "Order not found.",
+        "order_id": "SYNTHETIC-T03-001"
+      },
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T18",
+    "case": "Verify original dataset",
+    "request": {
+      "method": "GET",
+      "path": "/api/orders",
+      "body": null
+    },
+    "expected": "HTTP 200; 24 original matching orders",
+    "response": {
+      "status": 200,
+      "body": [
+        {
+          "order_id": "ORDER-0001",
+          "customer_id": "CUSTOMER-001",
+          "total": 637.0,
+          "status": "pending",
+          "created_date": "2026-01-01"
+        },
+        {
+          "order_id": "ORDER-0002",
+          "customer_id": "CUSTOMER-002",
+          "total": 308.0,
+          "status": "closed",
+          "created_date": "2026-01-02"
+        },
+        {
+          "order_id": "ORDER-0003",
+          "customer_id": "CUSTOMER-003",
+          "total": 803.0,
+          "status": "pending",
+          "created_date": "2026-01-03"
+        },
+        {
+          "order_id": "ORDER-0004",
+          "customer_id": "CUSTOMER-004",
+          "total": 852.0,
+          "status": "closed",
+          "created_date": "2026-01-04"
+        },
+        {
+          "order_id": "ORDER-0005",
+          "customer_id": "CUSTOMER-005",
+          "total": 565.0,
+          "status": "pending",
+          "created_date": "2026-01-05"
+        },
+        {
+          "order_id": "ORDER-0006",
+          "customer_id": "CUSTOMER-006",
+          "total": 257.0,
+          "status": "closed",
+          "created_date": "2026-01-06"
+        },
+        {
+          "order_id": "ORDER-0007",
+          "customer_id": "CUSTOMER-007",
+          "total": 529.0,
+          "status": "closed",
+          "created_date": "2026-01-07"
+        },
+        {
+          "order_id": "ORDER-0008",
+          "customer_id": "CUSTOMER-008",
+          "total": 348.0,
+          "status": "pending",
+          "created_date": "2026-01-08"
+        },
+        {
+          "order_id": "ORDER-0009",
+          "customer_id": "CUSTOMER-001",
+          "total": 393.0,
+          "status": "open",
+          "created_date": "2026-01-09"
+        },
+        {
+          "order_id": "ORDER-0010",
+          "customer_id": "CUSTOMER-002",
+          "total": 277.0,
+          "status": "pending",
+          "created_date": "2026-01-10"
+        },
+        {
+          "order_id": "ORDER-0011",
+          "customer_id": "CUSTOMER-003",
+          "total": 773.0,
+          "status": "open",
+          "created_date": "2026-01-11"
+        },
+        {
+          "order_id": "ORDER-0012",
+          "customer_id": "CUSTOMER-004",
+          "total": 852.0,
+          "status": "pending",
+          "created_date": "2026-01-12"
+        },
+        {
+          "order_id": "ORDER-0013",
+          "customer_id": "CUSTOMER-005",
+          "total": 803.0,
+          "status": "pending",
+          "created_date": "2026-01-13"
+        },
+        {
+          "order_id": "ORDER-0014",
+          "customer_id": "CUSTOMER-006",
+          "total": 655.0,
+          "status": "open",
+          "created_date": "2026-01-14"
+        },
+        {
+          "order_id": "ORDER-0015",
+          "customer_id": "CUSTOMER-007",
+          "total": 992.0,
+          "status": "pending",
+          "created_date": "2026-01-15"
+        },
+        {
+          "order_id": "ORDER-0016",
+          "customer_id": "CUSTOMER-008",
+          "total": 313.0,
+          "status": "open",
+          "created_date": "2026-01-16"
+        },
+        {
+          "order_id": "ORDER-0017",
+          "customer_id": "CUSTOMER-001",
+          "total": 643.0,
+          "status": "pending",
+          "created_date": "2026-01-17"
+        },
+        {
+          "order_id": "ORDER-0018",
+          "customer_id": "CUSTOMER-002",
+          "total": 776.0,
+          "status": "open",
+          "created_date": "2026-01-18"
+        },
+        {
+          "order_id": "ORDER-0019",
+          "customer_id": "CUSTOMER-003",
+          "total": 710.0,
+          "status": "pending",
+          "created_date": "2026-01-19"
+        },
+        {
+          "order_id": "ORDER-0020",
+          "customer_id": "CUSTOMER-004",
+          "total": 339.0,
+          "status": "open",
+          "created_date": "2026-01-20"
+        },
+        {
+          "order_id": "ORDER-0021",
+          "customer_id": "CUSTOMER-005",
+          "total": 268.0,
+          "status": "pending",
+          "created_date": "2026-01-21"
+        },
+        {
+          "order_id": "ORDER-0022",
+          "customer_id": "CUSTOMER-006",
+          "total": 116.0,
+          "status": "open",
+          "created_date": "2026-01-22"
+        },
+        {
+          "order_id": "ORDER-0023",
+          "customer_id": "CUSTOMER-007",
+          "total": 561.0,
+          "status": "pending",
+          "created_date": "2026-01-23"
+        },
+        {
+          "order_id": "ORDER-0024",
+          "customer_id": "CUSTOMER-008",
+          "total": 566.0,
+          "status": "open",
+          "created_date": "2026-01-24"
+        }
+      ],
+      "location": null
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T19",
+    "case": "Unsupported media type",
+    "request": {
+      "method": "POST",
+      "path": "/api/orders",
+      "body": "not json"
+    },
+    "expected": "HTTP 415; JSON required",
+    "response": {
+      "status": 415,
+      "body": {
+        "error": "Use application/json."
+      },
+      "location": null
+    },
+    "passed": true
+  }
+]

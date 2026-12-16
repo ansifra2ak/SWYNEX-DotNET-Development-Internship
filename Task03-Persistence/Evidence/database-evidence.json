@@ -1,0 +1,45 @@
+[
+  {
+    "test_id": "T11",
+    "case": "Created row on disk",
+    "expected": "25 rows including new order",
+    "observed": {
+      "rows": 25,
+      "created": true
+    },
+    "passed": true
+  },
+  {
+    "test_id": "T20",
+    "case": "Migration history",
+    "expected": "one InitialCreate migration after two updates",
+    "observed": [
+      "20261216125202_InitialCreate"
+    ],
+    "passed": true
+  },
+  {
+    "test_id": "T21",
+    "case": "Database status constraint",
+    "expected": "invalid status rejected",
+    "observed": "CHECK constraint failed: CK_Orders_Status",
+    "passed": true
+  },
+  {
+    "test_id": "T22",
+    "case": "Database integrity",
+    "expected": "PRAGMA integrity_check = ok",
+    "observed": "ok",
+    "passed": true
+  },
+  {
+    "test_id": "T23",
+    "case": "Final persisted rows",
+    "expected": "24 unchanged original orders",
+    "observed": {
+      "rows": 24,
+      "match": true
+    },
+    "passed": true
+  }
+]

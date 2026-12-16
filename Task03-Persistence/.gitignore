@@ -1,0 +1,8 @@
+bin/
+obj/
+.DS_Store
+__pycache__/
+Working/test-run-*/
+*.db-wal
+*.db-shm
+*.db-journal

@@ -1,0 +1,36 @@
+SWYNEX Task 03 | EF Core SQLite persistence validation | synthetic inputs only
+UTC: 2026-12-16T12:52:08.793249+00:00
+Baseline: Actual Task 02 final-orders.json (verified against supplied CSV and mock JSON)
+Local API: http://127.0.0.1:50348
+API started | PID 30172
+T01 | PASS | List seeded orders | expected 200, observed 200
+T02 | PASS | Missing customer ID | expected 400, observed 400
+T03 | PASS | Negative total | expected 400, observed 400
+T04 | PASS | Read existing order | expected 200, observed 200
+T05 | PASS | Unknown order | expected 404, observed 404
+T06 | PASS | Empty JSON body | expected 400, observed 400
+T07 | PASS | Unsupported status | expected 400, observed 400
+T08 | PASS | Invalid date | expected 400, observed 400
+T09 | PASS | Create synthetic order | expected 201, observed 201
+T10 | PASS | Duplicate ID | expected 409, observed 409
+API stopped | PID 30172
+T11 | PASS | Created row on disk | {'rows': 25, 'created': True}
+API started | PID 30173
+T12 | PASS | Read after restart | expected 200, observed 200
+T13 | PASS | Update order | expected 200, observed 200
+T14 | PASS | Route ID mismatch | expected 400, observed 400
+API stopped | PID 30173
+API started | PID 30175
+T15 | PASS | Update survives restart | expected 200, observed 200
+T16 | PASS | Delete synthetic order | expected 204, observed 204
+API stopped | PID 30175
+API started | PID 30184
+T17 | PASS | Deletion survives restart | expected 404, observed 404
+T18 | PASS | Verify original dataset | expected 200, observed 200
+T19 | PASS | Unsupported media type | expected 415, observed 415
+API stopped | PID 30184
+T20 | PASS | Migration history | ['20261216125202_InitialCreate']
+T21 | PASS | Database status constraint | CHECK constraint failed: CK_Orders_Status
+T22 | PASS | Database integrity | ok
+T23 | PASS | Final persisted rows | {'rows': 24, 'match': True}
+Summary: 23/23 executed tests passed. Planned: 23.

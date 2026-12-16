@@ -1,0 +1,16 @@
+$ dotnet build OrderService.Persistence.csproj --nologo
+  Determining projects to restore...
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+  All projects are up-to-date for restore.
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+  OrderService.Persistence -> /Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/bin/Debug/net10.0/OrderService.Persistence.dll
+
+Build succeeded.
+
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.47
+

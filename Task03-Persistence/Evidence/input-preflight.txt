@@ -1,0 +1,1 @@
+Independent Python input check: 24 unique order IDs; CSV equals mock JSON; all dates parsed. EF Core and HTTP execution not performed here.

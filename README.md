@@ -9,7 +9,7 @@ data validation, persistence and software testing.
 |---|---|---|
 | 01 | Define C# Models | Implemented and Tested |
 | 02 | Build ASP.NET API | Implemented and Tested |
-| 03 | Add Persistence | Upcoming |
+| 03 | Add Persistence | Implemented and Tested |
 | 04 | Test and Document | Upcoming |
 
 ## Task 01 Results

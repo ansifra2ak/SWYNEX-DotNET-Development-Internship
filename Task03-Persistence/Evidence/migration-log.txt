@@ -1,0 +1,45 @@
+Controlled EF Core migration; local temporary database only.
+$ dotnet tool restore
+Skipping NuGet package signature verification.
+Tool 'dotnet-ef' (version '10.0.10') was restored. Available commands: dotnet-ef
+
+A newer version of tool 'dotnet-ef' is available (version '11.0.1'). Consider updating your manifest file.
+
+Restore was successful.
+
+$ dotnet restore OrderService.Persistence.csproj
+  Determining projects to restore...
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+  Restored /Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj (in 10.96 sec).
+
+$ dotnet ef migrations add InitialCreate --project OrderService.Persistence.csproj --output-dir Migrations
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+Build started...
+Build succeeded.
+Done. To undo this action, use 'ef migrations remove'
+
+$ dotnet ef migrations script 0 InitialCreate --project OrderService.Persistence.csproj --output /Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/Evidence/initial-migration.sql
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+Build started...
+Build succeeded.
+
+$ dotnet ef database update InitialCreate --project OrderService.Persistence.csproj
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+Build started...
+Build succeeded.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+Applying migration '20261216125202_InitialCreate'.
+Done.
+
+$ dotnet ef database update InitialCreate --project OrderService.Persistence.csproj
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+/Users/ansifrasak/Downloads/Main Projects /SYWNEX-developers-arena/--.Net-development@swynex-internship/Task03-Persistence/OrderService.Persistence.csproj : warning NU1903: Package 'SQLitePCLRaw.lib.e_sqlite3' 2.1.11 has a known high severity vulnerability, https://github.com/advisories/GHSA-2m69-gcr7-jv3q
+Build started...
+Build succeeded.
+Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+No migrations were applied. The database is already up to date.
+Done.
+
