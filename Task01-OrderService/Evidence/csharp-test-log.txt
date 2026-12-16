@@ -1,0 +1,14 @@
+SWYNEX Task 01 | C# model validation | synthetic inputs only
+Runtime: 10.0.10 | UTC: 2026-12-14T16:08:15.1625030+00:00
+T01 | PASS | Normal input: supplied CSV | Expected: 24 accepted; 0 rejected | Observed: 24 accepted; 0 rejected
+T02 | PASS | Missing customer_id | Expected: customer_id is required. | Observed: customer_id is required.
+T03 | PASS | Negative total | Expected: total must be nonnegative and within decimal range. | Observed: total must be nonnegative and within decimal range.
+T04 | PASS | Unsupported status | Expected: status must be open, pending or closed. | Observed: status must be open, pending or closed.
+T05 | PASS | Missing total | Expected: total is required. | Observed: total is required.
+T06 | PASS | Invalid calendar date | Expected: created_date is not a valid ISO date (yyyy-MM-dd). | Observed: created_date is not a valid ISO date (yyyy-MM-dd).
+T07 | PASS | Zero total | Expected: Accepted | Observed: Accepted
+T08 | PASS | Missing date | Expected: created_date is required. | Observed: created_date is required.
+T09 | PASS | Non-numeric total | Expected: total is not a valid decimal. | Observed: total is not a valid decimal.
+T10 | PASS | Supplied mock JSON cross-check | Expected: 24 matching valid records | Observed: 24 JSON records; match=True
+Output: Output/validated-orders.json | 24 records
+Summary: 10/10 tests passed.

@@ -1,0 +1,11 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: supplied CSV,24 accepted; 0 rejected,24 accepted; 0 rejected,PASS,Evidence/python-preflight-log.txt#T01
+T02,Missing customer_id,customer_id is required.,customer_id is required.,PASS,Evidence/python-preflight-log.txt#T02
+T03,Negative total,total must be nonnegative and within decimal range.,total must be nonnegative and within decimal range.,PASS,Evidence/python-preflight-log.txt#T03
+T04,Unsupported status,"status must be open, pending or closed.","status must be open, pending or closed.",PASS,Evidence/python-preflight-log.txt#T04
+T05,Missing total,total is required.,total is required.,PASS,Evidence/python-preflight-log.txt#T05
+T06,Invalid calendar date,created_date is not a valid ISO date (yyyy-MM-dd).,created_date is not a valid ISO date (yyyy-MM-dd).,PASS,Evidence/python-preflight-log.txt#T06
+T07,Zero total,Accepted,Accepted,PASS,Evidence/python-preflight-log.txt#T07
+T08,Missing date,created_date is required.,created_date is required.,PASS,Evidence/python-preflight-log.txt#T08
+T09,Non-numeric total,total is not a valid decimal.,total is not a valid decimal.,PASS,Evidence/python-preflight-log.txt#T09
+T10,Supplied mock JSON cross-check,24 matching valid records,24 JSON records; match=True,PASS,Evidence/python-preflight-log.txt#T10

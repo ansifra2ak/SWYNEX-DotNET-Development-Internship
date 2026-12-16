@@ -1,0 +1,4 @@
+Runtime: .NET 10.0.10
+Platform: macOS ARM64
+Tests: 10/10 passed
+Records: 24 accepted, 0 rejected
