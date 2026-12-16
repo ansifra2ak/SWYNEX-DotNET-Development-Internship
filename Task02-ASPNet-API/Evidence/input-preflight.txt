@@ -1,0 +1,4 @@
+Independent Python data preflight (not ASP.NET execution)
+24 CSV records; 5 fields; unique order IDs; all required values present; nonnegative totals; known statuses; valid ISO dates.
+CSV and mock JSON match exactly.
+Packaged baseline reconstructed from supplied CSV; run-all.py prefers the actual Task 01 output if present.

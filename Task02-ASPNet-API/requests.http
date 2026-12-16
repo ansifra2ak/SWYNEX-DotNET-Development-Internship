@@ -1,0 +1,31 @@
+@base = http://127.0.0.1:5082
+
+### List orders
+GET {{base}}/api/orders
+
+### Get order
+GET {{base}}/api/orders/ORDER-0001
+
+### Missing order
+GET {{base}}/api/orders/MISSING
+
+### Create synthetic example
+POST {{base}}/api/orders
+Content-Type: application/json
+
+{"order_id":"SYNTHETIC-MANUAL-001","customer_id":"SYNTHETIC-CUSTOMER","total":125,"status":"pending","created_date":"2026-01-25"}
+
+### Invalid order
+POST {{base}}/api/orders
+Content-Type: application/json
+
+{"order_id":"SYNTHETIC-MANUAL-002","customer_id":"SYNTHETIC-CUSTOMER","total":-1,"status":"pending","created_date":"2026-01-25"}
+
+### Update
+PUT {{base}}/api/orders/SYNTHETIC-MANUAL-001
+Content-Type: application/json
+
+{"order_id":"SYNTHETIC-MANUAL-001","customer_id":"SYNTHETIC-CUSTOMER","total":150,"status":"closed","created_date":"2026-01-25"}
+
+### Delete
+DELETE {{base}}/api/orders/SYNTHETIC-MANUAL-001

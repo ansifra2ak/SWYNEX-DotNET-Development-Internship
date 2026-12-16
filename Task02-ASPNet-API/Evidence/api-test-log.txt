@@ -1,0 +1,23 @@
+SWYNEX Task 02 | Actual ASP.NET HTTP validation | synthetic inputs only
+UTC: 2026-12-16T12:30:16.875409+00:00
+Baseline: Actual Task 01 validated-orders.json (verified against supplied CSV and mock JSON)
+Local API: http://127.0.0.1:50051
+API ready; executing requests
+T01 | PASS | List original orders | expected 200, observed 200
+T02 | PASS | Missing required customer ID | expected 400, observed 400
+T03 | PASS | Negative total | expected 400, observed 400
+T04 | PASS | Retrieve existing order | expected 200, observed 200
+T05 | PASS | Unknown order | expected 404, observed 404
+T06 | PASS | Empty JSON body | expected 400, observed 400
+T07 | PASS | Unsupported status | expected 400, observed 400
+T08 | PASS | Invalid calendar date | expected 400, observed 400
+T09 | PASS | Create synthetic order | expected 201, observed 201
+T10 | PASS | Duplicate order ID | expected 409, observed 409
+T11 | PASS | Update synthetic order | expected 200, observed 200
+T12 | PASS | Read updated order | expected 200, observed 200
+T13 | PASS | Route/body ID mismatch | expected 400, observed 400
+T14 | PASS | Delete synthetic order | expected 204, observed 204
+T15 | PASS | Read deleted order | expected 404, observed 404
+T16 | PASS | Unsupported media type | expected 415, observed 415
+T17 | PASS | Verify original dataset unchanged | expected 200, observed 200
+Summary: 17/17 executed HTTP tests passed. Planned: 17.
