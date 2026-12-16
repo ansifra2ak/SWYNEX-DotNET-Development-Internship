@@ -1,0 +1,6 @@
+field,example,meaning_or_unit
+order_id,ORDER-0001,Synthetic identifier; preserve as text
+customer_id,CUSTOMER-001,Synthetic identifier; preserve as text
+total,637,Total; fictional practice value
+status,pending,Status; fictional practice value
+created_date,2026-01-01,ISO date/time

@@ -1,0 +1,37 @@
+SWYNEX Task 04 | Test and Document | synthetic data only
+UTC: 2026-12-16T13:11:27.951730+00:00
+Actual Task 03 final-orders.json, matched Task 04 CSV and JSON.
+SDK: 10.0.405
+Rerunning Task01-OrderService (10 planned checks) ...
+Task01-OrderService: 10/10 passed; exit 0
+Rerunning Task02-ASPNet-API (17 planned checks) ...
+Task02-ASPNet-API: 17/17 passed; exit 0
+Rerunning Task03-Persistence (23 planned checks) ...
+Task03-Persistence: 23/23 passed; exit 0
+T01 | PASS | Normal input: list original orders | HTTP 200; 24 records
+T02 | PASS | Missing customer ID | HTTP 400; {"errors": ["customer_id is required."]}
+T03 | PASS | Negative total | HTTP 400; {"errors": ["total must be nonnegative and within decimal range."]}
+T04 | PASS | Duplicate supplied order | HTTP 409; {"error": "order_id already exists."}
+T05 | PASS | Duplicate ID with changed data | HTTP 409; {"error": "order_id already exists."}
+T06 | PASS | Original order unchanged | HTTP 200; {"order_id": "ORDER-0001", "customer_id": "CUSTOMER-001", "total": 637.0, "status": "pending", "created_date": "2026-01-01"}
+T07 | PASS | Blank order ID | HTTP 400; {"errors": ["order_id is required."]}
+T08 | PASS | Blank customer ID | HTTP 400; {"errors": ["customer_id is required."]}
+T09 | PASS | Missing total | HTTP 400; {"errors": ["total is required."]}
+T10 | PASS | Unsupported status | HTTP 400; {"errors": ["status must be open, pending or closed."]}
+T11 | PASS | Invalid calendar date | HTTP 400; {"error": "Invalid or empty JSON; use a decimal total and ISO yyyy-MM-dd date."}
+T12 | PASS | Malformed JSON | HTTP 400; {"error": "Invalid or empty JSON; use a decimal total and ISO yyyy-MM-dd date."}
+T13 | PASS | Empty request body | HTTP 400; {"error": "Invalid or empty JSON; use a decimal total and ISO yyyy-MM-dd date."}
+T14 | PASS | Null JSON body | HTTP 400; {"error": "An order object is required."}
+T15 | PASS | Non-numeric total | HTTP 400; {"error": "Invalid or empty JSON; use a decimal total and ISO yyyy-MM-dd date."}
+T16 | PASS | Unsupported media type | HTTP 415; {"error": "Use application/json."}
+T17 | PASS | Create valid synthetic order | HTTP 201; {"order_id": "SYNTHETIC-T04-001", "customer_id": "SYNTHETIC-CUSTOMER", "total": 125, "status": "pending", "created_date": "2026-01-25"}
+T18 | PASS | Duplicate synthetic order | HTTP 409; {"error": "order_id already exists."}
+T19 | PASS | Invalid update | HTTP 400; {"errors": ["total must be nonnegative and within decimal range."]}
+T20 | PASS | Rejected update leaves order intact | HTTP 200; {"order_id": "SYNTHETIC-T04-001", "customer_id": "SYNTHETIC-CUSTOMER", "total": 125.0, "status": "pending", "created_date": "2026-01-25"}
+T21 | PASS | Delete synthetic order | HTTP 204; empty body
+T22 | PASS | Deleted order absent | HTTP 404; {"error": "Order not found.", "order_id": "SYNTHETIC-T04-001"}
+T23 | PASS | Final original dataset | HTTP 200; 24 records
+T24 | PASS | SQLite integrity and data preservation | {'row_count': 24, 'records_match': True, 'integrity_check': 'ok', 'migrations': ['20261216125202_InitialCreate']}
+Task 04: 24/24 planned tests passed (24 executed)
+Regression: 50/50 planned tests passed (50 executed)
+Total: 74/74 planned checks passed | PASS

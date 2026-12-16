@@ -1,0 +1,8 @@
+{
+  "row_count": 24,
+  "records_match": true,
+  "integrity_check": "ok",
+  "migrations": [
+    "20261216125202_InitialCreate"
+  ]
+}

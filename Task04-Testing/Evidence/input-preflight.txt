@@ -1,0 +1,1 @@
+Independent data preflight: 24 unique orders; CSV and mock JSON match. No .NET or HTTP tests executed here.

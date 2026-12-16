@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "task04_planned": 24,
+  "task04_executed": 24,
+  "task04_passed": 24,
+  "regression_planned": 50,
+  "regression_executed": 50,
+  "regression_passed": 50,
+  "error": null
+}
